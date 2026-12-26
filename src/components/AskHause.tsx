@@ -282,7 +282,7 @@ export function AskHause({initialQuery=""}:{initialQuery?:string}) {
 						<input
 							name="q" maxLength={300} value={q}
 							onChange={(e) => setQ(e.target.value)}
-							placeholder="How do films and citations connect?"
+							placeholder="I need to compare three price plans"
 							aria-label="Ask HAUSE"
 							className="voice-evidence text-sm flex-1 border bg-transparent px-4 py-3 outline-none focus-visible:outline-2"
 							style={{ borderColor: "var(--fg)", color: "var(--fg)" }}
@@ -333,20 +333,15 @@ export function AskHause({initialQuery=""}:{initialQuery?:string}) {
 
 			{!answer && !thinking && (
 				<Observation
-					label="THE CONTRACT"
-					text="Ask starts with the connected records and form-selection rules. If they do not resolve the question, it retrieves library documentation. A configured synthesis tier may explain those retrieved sources; its answer is labelled. When nothing is established, the refusal stays visible."
+					label="HOW IT ANSWERS"
+					text="It looks for a matching rule first, then searches the documentation. If an AI writes any part of the answer, that part is labelled. If it finds nothing, it tells you."
 				/>
 			)}
 
 			<section className="hause-grid pb-8">
 				<div className="col-span-12 md:col-start-2 md:col-span-9">
 					<p className="voice-evidence text-xs opacity-40 leading-relaxed max-w-2xl">
-						Every answer above is composed of real HAUSE forms — a refusal arrives as a{" "}
-						<Link href="/statements" className="border-b pb-0.5" style={{ borderColor: "var(--color-accent)" }}>
-							Refusal
-						</Link>
-						, provenance as a Timeline, a derivation as a Decomposition. If HAUSE cannot explain one of its own
-						principles with its own forms, either the explanation is weak or the language is missing a form.
+						The answers are built from HAUSE forms too.
 					</p>
 				</div>
 			</section>

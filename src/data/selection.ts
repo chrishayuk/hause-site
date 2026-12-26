@@ -1,12 +1,12 @@
 import { GRAMMAR, intentFor } from "./grammar";
 
 export const INTENT_DOORS: Record<string, { label: string; detail: string }> = {
-  asserting: { label: "Make a point", detail: "Assert, observe, answer or quote." },
-  "showing-support": { label: "Show the support", detail: "Findings, agreement, derivation and sources." },
-  declining: { label: "Leave it open", detail: "Decline, question or show a boundary." },
-  "showing-a-thing": { label: "Open it up", detail: "Let the reader inspect a thing or its structure." },
-  "over-time": { label: "Show a change", detail: "Compare, perform, transform or play a film." },
-  "moving-the-reader": { label: "Move the reader", detail: "Open the next chapter or trace a history." },
+  asserting: { label: "Say something", detail: "Make a point, answer a question or quote someone." },
+  "showing-support": { label: "Back it up", detail: "Show results, scores or sources." },
+  declining: { label: "Say no, or not yet", detail: "Be clear about what you can’t say or don’t know." },
+  "showing-a-thing": { label: "Show how something is made", detail: "Label it, open it or let people try it." },
+  "over-time": { label: "Show something changing", detail: "Compare two versions, or watch one become the other." },
+  "moving-the-reader": { label: "Point to what’s next", detail: "Send people on, or show what happened when." },
 };
 export type SelectionQuery = { intent?: string | string[]; form?: string | string[] };
 export const firstParam = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? "";

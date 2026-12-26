@@ -979,15 +979,11 @@ export function askHause(question: string): AskAnswer {
 
 
 export const ASK_SUGGESTIONS = [
- "Where did HAUSE come from?",
- "How do film and citations connect?",
- "How do I stop two videos playing at once?",
- "Which components came from CHRISHAYUK?",
 	"I need to compare three strategies",
-	"Why doesn't HAUSE have cards?",
 	"How do I show a claim is proven?",
 	"I have six irreversible stages",
-	"Where did Terminal come from?",
 	"How do I make a page citable?",
+	"Why doesn't HAUSE have cards?",
+	"Where did HAUSE come from?",
 	"What are you, HAUSE?",
 ];

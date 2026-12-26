@@ -4,12 +4,14 @@ import { Archivo, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./typography.css";
 import "./catalogue-edition.css";
+import "./home-edition.css";
+import "./plain-edition.css";
 import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@chrishayuk/hause/components/SiteFooter";
 import { Analytics } from "@chrishayuk/hause/components/Analytics";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { webSiteLd } from "@chrishayuk/hause/seo";
-import { HAUSE_LINE, hauseDescription } from "@chrishayuk/hause/manifest";
+import { hauseDescription } from "@chrishayuk/hause/manifest";
 import { buildNote } from "@/data/build";
 import { FOOTER_GROUPS } from "@/data/navigation";
 
@@ -64,7 +66,7 @@ export default function RootLayout({
 	children: React.ReactNode;
 }>) {
 	return (
-		<html lang="en" data-mode="light" data-scroll-behavior="smooth" className={`${archivo.variable} ${geistMono.variable}`} suppressHydrationWarning>
+		<html lang="en" data-mode="dark" data-scroll-behavior="smooth" className={`${archivo.variable} ${geistMono.variable}`} suppressHydrationWarning>
 			<head>
 				<JsonLd
 					data={webSiteLd({
@@ -77,7 +79,7 @@ export default function RootLayout({
 				<script
 					// eslint-disable-next-line react/no-danger
 					dangerouslySetInnerHTML={{
-						__html: modeScript("light"),
+						__html: modeScript("dark"),
 					}}
 				/>
 			</head>
@@ -88,7 +90,7 @@ export default function RootLayout({
 				<div id="site-content" tabIndex={-1}>{children}</div>
 				<SiteFooter
 					brand="HAUSE"
-					tagline={HAUSE_LINE.replace(/^HAUSE is a/, "A")}
+					tagline="React components that look like what they mean."
 					note={`Nothing enters the library without a real page that needed it first.${buildNote()}`}
 					groups={FOOTER_GROUPS}
 				/>
@@ -101,6 +103,9 @@ export default function RootLayout({
 							</a>
 							<a href="https://vindex3.org" className="hover:opacity-100">
 								VINDEX3.ORG →
+							</a>
+							<a href="https://knotrail.org" className="hover:opacity-100">
+								KNOTRAIL.ORG →
 							</a>
 							<a href="https://chrishayuk.com" className="hover:opacity-100">
 								CHRISHAYUK →

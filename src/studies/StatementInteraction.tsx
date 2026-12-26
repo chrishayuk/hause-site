@@ -18,11 +18,11 @@ export function StatementInteraction({ name }: { name: "Statement" | "Claim" | "
   </>;
   if (name === "Claim") {
     const states = [
-      { status: "OPEN" as const, detail: "No listening test has been supplied. This remains an assertion to investigate." },
-      { status: "SUPPORTED" as const, detail: "In this fictional test, 8 of 10 listeners chose the quieter room. Support is limited to that sample." },
-      { status: "REFUTED" as const, detail: "In this alternative fictional result, 8 of 10 listeners chose the other room. The stated preference claim is not supported." },
+      { status: "OPEN" as const, detail: "Nobody has tested it yet." },
+      { status: "SUPPORTED" as const, detail: "8 of 10 people chose the quieter room." },
+      { status: "REFUTED" as const, detail: "8 of 10 people chose the other room." },
     ];
-    return <><div className="statement-claim" aria-live="polite"><Claim text="Listeners prefer the quieter room." status={states[selected].status} detail={states[selected].detail} /></div><StudyChoices labels={["Not tested", "Supporting result", "Contrary result"]} selected={selected} onSelect={setSelected} label="Illustrative evidence condition" /></>;
+    return <><div className="statement-claim" aria-live="polite"><Claim text="Listeners prefer the quieter room." status={states[selected].status} detail={states[selected].detail} /></div><StudyChoices labels={["Not tested", "It was right", "It was wrong"]} selected={selected} onSelect={setSelected} label="Illustrative evidence condition" /></>;
   }
-  return <><div className="statement-refusal" aria-live="polite">{selected === 0 ? <Refusal kicker="ARCHIVE / FORMAT REQUEST" title="Audio is not held." lines={["requested    audio edition", "available    text, diagram", "action       no substitute generated"]} principle="An absent source is a boundary, not permission to invent one." /> : <div className="study-edition"><p className="voice-evidence">AVAILABLE / TEXT EDITION</p><p className="voice-editorial">Some ideas deserve a room.</p><p className="voice-system">The requested edition is present in this illustrative archive.</p></div>}</div><StudyChoices labels={["Request audio", "Request text"]} selected={selected} onSelect={setSelected} label="Requested archive format" /></>;
+  return <><div className="statement-refusal" aria-live="polite">{selected === 0 ? <Refusal kicker="YOU ASKED FOR AUDIO" title="We don’t have that." lines={["asked for    audio", "we have      text, a diagram"]} principle="It doesn’t make one up." /> : <div className="study-edition"><p className="voice-evidence">HERE IT IS</p><p className="voice-editorial">Some ideas deserve a room.</p></div>}</div><StudyChoices labels={["Ask for audio", "Ask for text"]} selected={selected} onSelect={setSelected} label="Requested archive format" /></>;
 }

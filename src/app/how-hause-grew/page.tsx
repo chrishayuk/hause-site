@@ -1,5 +1,7 @@
+import { FullDetail } from "@/components/FullDetail";
+import { HomeIdea } from "@/components/HomeIdea";
+import { OriginsPicture } from "@/components/OriginsPicture";
 import type { Metadata } from "next";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
@@ -58,7 +60,7 @@ export default function HowHauseGrewPage() {
 	}
 
 	return (
-		<main>
+		<main className="hause-home">
 			<JsonLd data={citationLd(RECORD)} />
 			<JsonLd
 				data={breadcrumbLd([
@@ -67,12 +69,10 @@ export default function HowHauseGrewPage() {
 				])}
 			/>
 
-			<Hero
-				kicker="THE RECORD OF THE LIBRARY"
-				title="HOW HAUSE GREW"
-				dek="Every design system claims its components were needed. Here is the evidence for this one — where each form came from, when it entered, what could not be built without it, and which parts of that history were never written down."
-			/>
-
+			<HomeIdea first title="Real pages needed them." text={`HAUSE began as a style for online exhibitions. When a page needed something it didn’t have, a new form was made. We have a record of where ${COUNTS.recorded} of the ${COUNTS.total} forms came from.`} links={[["/forms", "See the forms"]]}>
+				<OriginsPicture />
+			</HomeIdea>
+			<FullDetail label="The full history, form by form">
 			<Answer
 				id="was-hause-designed-or-discovered"
 				question="Was HAUSE designed as a taxonomy, or discovered by building?"
@@ -148,6 +148,7 @@ export default function HowHauseGrewPage() {
 				record={RECORD}
 				note="Read from the manifest at build time — including the gaps. A history that only shows what it knows is worth more than one that looks complete."
 			/>
+			</FullDetail>
 		</main>
 	);
 }

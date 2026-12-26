@@ -1,3 +1,7 @@
+import { FullDetail } from "@/components/FullDetail";
+import { HomeIdea } from "@/components/HomeIdea";
+import { Score } from "@/components/Score";
+import { EVAL_PLAIN } from "@/data/evaluations";
 import Link from "next/link";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
 import { Provenance } from "@chrishayuk/hause/components/forms/Provenance";
@@ -7,19 +11,22 @@ import { publicationMetadata, citationLd } from "@chrishayuk/hause/seo";
 import { EVALUATIONS } from "@/data/evaluations";
 import { EVIDENCE_RECORD as record, EVIDENCE_SOURCE, SELECTION_CONDITIONS } from "@/data/evidence-archive";
 import { OutcomeMatrix } from "@chrishayuk/hause/components/exhibition/OutcomeMatrix";
+import { spoken, USE_WHEN } from "@/data/plain";
 import { CASES } from "../../../evals/choosing-1/cases";
 
 export const metadata = publicationMetadata({ title: record.title, description: record.abstract!, url: record.url, siteName: "HAUSE", indexable: true, citation: record });
 
 export default function EvidenceIndex() {
   const misses = SELECTION_CONDITIONS[0].result.outcomes.filter(outcome => !outcome.exact);
-  return <main className="evidence-exhibition system-story">
+  return <main className="hause-home system-story">
     <JsonLd data={citationLd(record)} />
-    <header className="evidence-arrival section-exhibition">
-      <p className="voice-evidence">THE EVIDENCE ROOM / RECORDS, NOT RENDERINGS</p>
-      <h1 className="voice-editorial">The result.<br /><em>The doubt.</em><br />The record.</h1>
-      <div><p className="voice-system">A useful premise should survive inspection. Here, every mark is a scored case—and a missed case stays visible.</p><a href="#selection-record" className="story-link">OPEN THE FIRST RECORD ↓</a><a href="#all-evaluations" className="story-link">ALL FIVE EVALUATIONS ↓</a></div>
-    </header>
+    <HomeIdea first title="Can an AI pick the right form?" text="We described 124 things a page might need to say, and asked an AI which form to use. It nearly always got it right." links={[["#tests", "See all five tests"]]}><Score /></HomeIdea>
+    <HomeIdea title="It missed two." text="We show the misses as well as the hits." links={[["/evals/choosing-1", "Read the whole test"]]}><div className="plain-misses">{misses.map(outcome => {
+      const stimulus = CASES.find(item => item.id === outcome.id)!;
+      return <div key={outcome.id}><blockquote>“{stimulus.content}”</blockquote><p>We wanted {spoken(outcome.expected)}. {outcome.selected in USE_WHEN ? `It picked ${spoken(outcome.selected)}.` : "It didn’t pick one."}</p></div>;
+    })}</div></HomeIdea>
+    <section id="tests" className="plain-tests"><h2>All five tests</h2><ul>{EVAL_PLAIN.map(item => <li key={item.id}><Link href={`/evals/${item.id}`}><strong>{item.right} of {item.of}</strong><span>{item.title}</span></Link></li>)}</ul><p>We wrote and ran these tests ourselves. Nobody outside has tested HAUSE in a real product yet.</p></section>
+    <FullDetail label="Every answer, and how we ran it"><div className="evidence-exhibition">
     <section id="selection-record" className="evidence-ledger section-exhibition" aria-labelledby="selection-record-title">
       <header><p className="voice-evidence">EXHIBIT 01 / CHOOSING-1 · 31 AUGUST 2026 · FROZEN</p><h2 id="selection-record-title" className="voice-editorial">Same cases.<br /><em>Different selectors.</em></h2><p className="voice-system">124 descriptions of unfamiliar content. Three conditions. Each panel below contains every recorded outcome—not a decorative approximation of the score.</p></header>
       <p className="evidence-scope voice-system">One author’s cases, one model family, one run per model condition. That family also co-authored the grammar. This tests whether the written vocabulary carries distinctions; it does not measure interface quality or independent production value.</p>
@@ -48,5 +55,6 @@ export default function EvidenceIndex() {
     <section id="all-evaluations" className="evidence-routes section-exhibition" aria-labelledby="evaluations-title"><header><p className="voice-evidence">FIVE RECORDS / DIFFERENT QUESTIONS</p><h2 id="evaluations-title" className="voice-editorial">Follow the question<br /><em>you came with.</em></h2></header>{EVALUATIONS.map((evaluation, index) => <article key={evaluation.id}><span className="voice-editorial">0{index + 1}</span><div><p className="voice-evidence">{evaluation.id.toUpperCase()}</p><h3 className="voice-editorial"><Link href={`/evals/${evaluation.id}`}>{evaluation.title} ↗</Link></h3><p className="voice-system">{evaluation.text}</p></div></article>)}</section>
     <section className="evidence-boundary section-exhibition"><p className="voice-evidence">THE NEXT RECORD IS NOT HERE YET</p><h2 className="voice-editorial">Chosen correctly<br />is not the same as<br /><em>valuable in practice.</em></h2><p className="voice-system">Independent production reuse is the next adoption proof point. It remains an open task, not an empty case study dressed as evidence.</p><div><Link className="story-link" href="/in-practice">SEE THE CURRENT EXAMPLES ↗</Link><Link className="story-link" href="/ai-native-design-systems">WHERE THE CATEGORY CLAIM ENDS ↗</Link></div></section>
     <Provenance record={record} citeHref="#cite" /><Citation record={record} />
+    </div></FullDetail>
   </main>;
 }

@@ -1,7 +1,10 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { SELECTION_CONDITIONS } from "../src/data/evidence-archive";
-import { EVALUATIONS } from "../src/data/evaluations";
+import { EVALUATIONS, EVAL_PLAIN } from "../src/data/evaluations";
+import { CLAIMS } from "../evals/reading-1/claims";
+import routing1 from "../src/data/routing1.json";
+import routing2 from "../src/data/routing2.json";
 import { FORMS } from "../src/data/forms";
 import { PROBLEMS } from "../src/data/problems";
 import { CASES } from "../evals/choosing-1/cases";
@@ -17,6 +20,12 @@ for (const condition of SELECTION_CONDITIONS) {
 assert.deepEqual(SELECTION_CONDITIONS.map(condition => outcomeSummary(condition.result.outcomes).exact), [122,122,8]);
 assert(!knowledgeAnswerNodes("What did chrishayuk contribute?").some(node => ["capability:visual-plate", "capability:exhibition-choices", "capability:outcome-matrix"].includes(node.id)), "Do not misattribute the hause.design donation to CHRISHAYUK");
 assert.equal(KNOWLEDGE_EDGES.filter(edge => edge.kind === "contributed" && edge.from.startsWith("page:")).length, 5);
+const plain = Object.fromEntries(EVAL_PLAIN.map(item => [item.id, item]));
+assert.deepEqual([plain["choosing-1"].right, plain["choosing-1"].of], [outcomeSummary(SELECTION_CONDITIONS[0].result.outcomes).exact, CASES.length]);
+assert.deepEqual([plain["routing-1"].right, plain["routing-1"].of], [routing1.outcomes.filter(o => o.kindCorrect).length, routing1.outcomes.length]);
+assert.equal(routing1.outcomes.filter(o => o.familyCorrect).length, 40, "The plain text of routing-1 says 40");
+assert.deepEqual([plain["routing-2"].right, plain["routing-2"].of], [routing2.summary.selection.actOnlyCorrect, routing2.summary.selection.cases]);
+assert.deepEqual([plain["reading-1"].right, plain["reading-1"].of], [CLAIMS.filter(c => c.verdict === "supported").length, CLAIMS.length]);
 if (process.argv.includes("--built")) {
   for (const route of ["problems", "forms", "evidence"]) {
     const html = readFileSync(`.next/server/app/${route}.html`, "utf8").replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
