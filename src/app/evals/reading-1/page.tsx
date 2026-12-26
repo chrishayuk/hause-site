@@ -1,5 +1,6 @@
+import { FullDetail } from "@/components/FullDetail";
+import { EvalOpening } from "@/components/EvalOpening";
 import type { Metadata } from "next";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
@@ -52,15 +53,12 @@ export const metadata: Metadata = {
  */
 export default function Reading1Page() {
 	return (
-		<main>
+		<main className="hause-home">
 			<JsonLd data={citationLd(RECORD)} />
 			<JsonLd data={breadcrumbLd([{ name: "HAUSE", url: "https://hause.design" }, { name: "READING-1", url: RECORD.url }])} />
 
-			<Hero
-				kicker="READING-1 · THE CORPUS UNDER TEST, NOT THE MACHINERY"
-				title={`${supported} SUPPORTED · ${invented} INVENTED`}
-				dek="Three fresh contexts were given one instruction — read hause.design and answer eight questions from what is there, citing the page each answer came from. This measures what nobody else here measures: the conceptual model the public corpus causes a stranger to build."
-			/>
+			<EvalOpening id="reading-1" />
+			<FullDetail label="The full record">
 
 			<Answer
 				id="what-does-the-site-teach"
@@ -179,6 +177,7 @@ export default function Reading1Page() {
 				citeHref="#cite"
 			/>
 			<Citation record={RECORD} note="An eval of the corpus rather than the code — and the one where the prediction sheet was more wrong than the site was." />
+			</FullDetail>
 		</main>
 	);
 }

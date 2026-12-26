@@ -1,5 +1,6 @@
+import { FullDetail } from "@/components/FullDetail";
+import { EvalOpening } from "@/components/EvalOpening";
 import type { Metadata } from "next";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
@@ -72,7 +73,7 @@ export const metadata: Metadata = {
  */
 export default function Choosing1Page() {
 	return (
-		<main>
+		<main className="hause-home">
 			<JsonLd data={citationLd(RECORD)} />
 			<JsonLd
 				data={breadcrumbLd([
@@ -81,11 +82,8 @@ export default function Choosing1Page() {
 				])}
 			/>
 
-			<Hero
-				kicker="CHOOSING-1 · PREREGISTERED · FROZEN"
-				title={`${exactA} · ${exactB} · ${exact}`}
-				dek="Three conditions, 124 unfamiliar cases, one preregistration. A model that has never seen this library selects the intended form almost every time. The deployed keyword resolver selects it eight times. And the grammar the whole exercise was built to test makes no measurable difference — which is a result about the experiment before it is a result about the grammar."
-			/>
+			<EvalOpening id="choosing-1" />
+			<FullDetail label="The full record">
 
 			<Answer
 				id="what-is-choosing-1"
@@ -205,6 +203,7 @@ export default function Choosing1Page() {
 				citeHref="#cite"
 			/>
 			<Citation record={RECORD} note="A result is a published object. This one is worth citing mainly because it is negative." />
+			</FullDetail>
 		</main>
 	);
 }

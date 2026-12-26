@@ -12,9 +12,9 @@ export function PublicationScreening() {
   <div className="publication-demo-label voice-evidence"><span>FILM / CHRIS HAY · {film.published}</span><button onClick={()=>setPaused(true)}>STOP PLAYBACK</button></div>
   <div ref={screen}><YouTubeFilm youtubeId={film.youtubeId} title={film.title} poster={film.poster} start={start} playRequest={playRequest}/></div>
   <h2 className="voice-editorial">{film.title}</h2>
-  <p className="voice-system">A real film from Chris Hay’s channel. Press play to enter the original YouTube screening; choose a chapter or timestamp to jump into the conversation.</p>
+  <p className="voice-system">From Chris Hay’s YouTube channel.</p>
   <FilmChapters chapters={film.chapters} onSeek={seek}/>
-  <TimedTranscript passages={film.passages} onSeek={seek} sourceAt={time=>`${film.url}&t=${Math.floor(time)}`} provenance="Three opening passages from automatic English captions. Unreviewed: names and technical terms may contain errors. This is an excerpt, not a complete transcript."/>
+  <TimedTranscript passages={film.passages} onSeek={seek} sourceAt={time=>`${film.url}&t=${Math.floor(time)}`} provenance="The first three passages only, from automatic captions. Some words may be wrong."/>
   <a className="voice-evidence" href={film.url}>WATCH THE ORIGINAL ON YOUTUBE ↗</a>
  </div>;
 }

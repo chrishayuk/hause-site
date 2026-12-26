@@ -18,7 +18,6 @@ import { FormPicker } from "@/components/FormPicker";
 import { ExpertField } from "@chrishayuk/hause/components/forms/ExpertField";
 import { Magnitude } from "@chrishayuk/hause/components/forms/Magnitude";
 import { PLAIN_MODE, spoken, USE_WHEN } from "@/data/plain";
-import "./home-edition.css";
 
 export const metadata: Metadata = {
   title: "HAUSE — Semantic forms for AI interfaces",

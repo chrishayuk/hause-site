@@ -1,5 +1,6 @@
+import { FullDetail } from "@/components/FullDetail";
+import { EvalOpening } from "@/components/EvalOpening";
 import type { Metadata } from "next";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
@@ -51,15 +52,12 @@ export const metadata: Metadata = {
 export default function Routing2Page() {
 	const s = summary.selection;
 	return (
-		<main>
+		<main className="hause-home">
 			<JsonLd data={citationLd(RECORD)} />
 			<JsonLd data={breadcrumbLd([{ name: "HAUSE", url: "https://hause.design" }, { name: "ROUTING-2", url: RECORD.url }])} />
 
-			<Hero
-				kicker="ROUTING-2 · PREREGISTERED · ONE INTERVENTION"
-				title={`${s.actOnlyCorrect} OF ${s.cases}`}
-				dek="Between the two runs exactly one thing changed: selection moved from a hand-written keyword list onto the thirty-five choosing acts. On fresh material the records carry three selections of twelve, the scaffold carries none the records missed, and the space that looked healthy in ROUTING-1 turns out to have been carried by phrasings it had already seen."
-			/>
+			<EvalOpening id="routing-2" />
+			<FullDetail label="The full record">
 
 			<Answer
 				id="did-records-beat-the-keyword-list"
@@ -132,6 +130,7 @@ export default function Routing2Page() {
 
 			<Provenance record={RECORD} history={[{ date: "2026-08-31", text: "Preregistered with the retirement rule fixed, then run once against fresh material." }]} citeHref="#cite" />
 			<Citation record={RECORD} note="Two negative results and one retirement. The intervention was correct and insufficient, which is a different thing from wrong." />
+			</FullDetail>
 		</main>
 	);
 }

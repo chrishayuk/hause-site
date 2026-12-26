@@ -4,12 +4,14 @@ import { Archivo, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./typography.css";
 import "./catalogue-edition.css";
+import "./home-edition.css";
+import "./plain-edition.css";
 import { Nav } from "@/components/Nav";
 import { SiteFooter } from "@chrishayuk/hause/components/SiteFooter";
 import { Analytics } from "@chrishayuk/hause/components/Analytics";
 import { JsonLd } from "@chrishayuk/hause/components/JsonLd";
 import { webSiteLd } from "@chrishayuk/hause/seo";
-import { HAUSE_LINE, hauseDescription } from "@chrishayuk/hause/manifest";
+import { hauseDescription } from "@chrishayuk/hause/manifest";
 import { buildNote } from "@/data/build";
 import { FOOTER_GROUPS } from "@/data/navigation";
 
@@ -88,7 +90,7 @@ export default function RootLayout({
 				<div id="site-content" tabIndex={-1}>{children}</div>
 				<SiteFooter
 					brand="HAUSE"
-					tagline={HAUSE_LINE.replace(/^HAUSE is a/, "A")}
+					tagline="React components that look like what they mean."
 					note={`Nothing enters the library without a real page that needed it first.${buildNote()}`}
 					groups={FOOTER_GROUPS}
 				/>

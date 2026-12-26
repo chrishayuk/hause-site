@@ -1,3 +1,4 @@
+import {EVAL_PLAIN} from "./evaluations";
 import type {NavLink} from "@chrishayuk/hause/components/NavShell";
 export const SITE_NAV:NavLink[]=[
  {href:"/problems",label:"Why",group:"UNDERSTAND"},
@@ -12,7 +13,7 @@ export const SITE_NAV:NavLink[]=[
  {href:"/publication",label:"Films and sources",group:"EXPLORE",panelOnly:true},
  {href:"/evidence",label:"Test results",group:"EVIDENCE"},
  {href:"/how-hause-grew",label:"Where it came from",group:"EVIDENCE",panelOnly:true},
- ...["choosing-1","routing-1","routing-2","reading-1","reading-2"].map(slug=>({href:`/evals/${slug}`,label:slug.toUpperCase(),group:"EVIDENCE",panelOnly:true})),
+ ...["choosing-1","routing-1","routing-2","reading-1","reading-2"].map(slug=>({href:`/evals/${slug}`,label:EVAL_PLAIN.find(e=>e.id===slug)!.title,group:"EVIDENCE",panelOnly:true})),
  {href:"/ask",label:"Ask",group:"BUILD",accent:true},
  {href:"/use",label:"Set up",group:"BUILD",boxed:true},
 ];

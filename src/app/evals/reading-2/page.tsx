@@ -1,5 +1,6 @@
+import { FullDetail } from "@/components/FullDetail";
+import { EvalOpening } from "@/components/EvalOpening";
 import type { Metadata } from "next";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
@@ -43,15 +44,12 @@ export const metadata: Metadata = {
  */
 export default function Reading2Page() {
 	return (
-		<main>
+		<main className="hause-home">
 			<JsonLd data={citationLd(RECORD)} />
 			<JsonLd data={breadcrumbLd([{ name: "HAUSE", url: "https://hause.design" }, { name: "READING-2", url: RECORD.url }])} />
 
-			<Hero
-				kicker="READING-2 · ONE INTERVENTION · TWO SENTENCES"
-				title="2 OF 3 CITED IT"
-				dek="READING-1 found the one thing the corpus never said: what HAUSE is not for. Two sentences were added to the home page and nowhere else, and the same eight questions were put to three fresh readers. The boundary now travels — and the reader it did not reach found our own eval saying the boundary was missing, and quoted it."
-			/>
+			<EvalOpening id="reading-2" />
+			<FullDetail label="The full record">
 
 			<Answer
 				id="did-stating-the-boundary-work"
@@ -138,6 +136,7 @@ export default function Reading2Page() {
 				citeHref="#cite"
 			/>
 			<Citation record={RECORD} note="One prediction held, one was wrong in the useful direction, and the finding neither of them anticipated is the one about publishing failures." />
+			</FullDetail>
 		</main>
 	);
 }

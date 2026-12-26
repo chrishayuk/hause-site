@@ -1,10 +1,10 @@
 export const PARTS = ["LOOK", "ASK", "TEST", "SAY"];
 export const PART_DETAILS = ["Notice the material.", "Name the uncertainty.", "Inspect the support.", "State what follows."];
 export const BYTE_FIELDS = [
-  { name: "Magic", bytes: 4, meaning: "Identifies this illustrative format." },
-  { name: "Version", bytes: 4, meaning: "Names the format revision." },
-  { name: "Length", bytes: 8, meaning: "Stores the declared payload length." },
-  { name: "Payload", bytes: 16, meaning: "Holds the example's content." },
+  { name: "Magic", bytes: 4, meaning: "Says what kind of file this is." },
+  { name: "Version", bytes: 4, meaning: "Says which version it is." },
+  { name: "Length", bytes: 8, meaning: "Says how long the contents are." },
+  { name: "Payload", bytes: 16, meaning: "The contents." },
 ];
 export const fieldOffset = (index: number) => BYTE_FIELDS.slice(0, index).reduce((sum, field) => sum + field.bytes, 0);
 export const activeUnits = (scenario: number) => Array.from({ length: 6 }, (_, i) => (i * 5 + scenario * 7) % 36);

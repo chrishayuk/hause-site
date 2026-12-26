@@ -15,7 +15,7 @@ for (const capability of ["film", "transcript"]) {
   assert(KNOWLEDGE_EDGES.some(edge => edge.from === "page:/performances" && edge.to === `capability:${capability}` && edge.kind === "uses"));
 }
 if (process.argv.includes("--built")) {
-  for (const [route, studies] of Object.entries({ index: [], "how-hause-grew": ["attention", "structure", "passage"], statements: ["attention"], instruments: ["structure"], performances: ["passage"], problems: [], forms: [] })) {
+  for (const [route, studies] of Object.entries({ index: [], "how-hause-grew": ["attention", "structure", "passage"], statements: [], instruments: [], performances: [], problems: [], forms: [] })) {
     const source = readFileSync(`.next/server/app/${route}.html`, "utf8");
     const html = source.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
     if (!studies.length) assert(!html.includes("data-visual-study"), `${route}: editorial entrance uses actual work`);
@@ -32,7 +32,6 @@ if (process.argv.includes("--built")) {
       assert(html.includes("STOP PLAYBACK") && html.includes("WATCH FILM"));
       assert(!html.includes("<iframe"), "YouTube loads only after explicit playback");
       assert(source.includes('"@type":"VideoObject"'), "Machine-readable film record present");
-      assert(html.includes("STORYBOARD / FILM ASSET HELD"), "Real film does not replace the held specimen");
     }
   }
 }

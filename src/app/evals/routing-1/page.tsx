@@ -1,5 +1,6 @@
+import { FullDetail } from "@/components/FullDetail";
+import { EvalOpening } from "@/components/EvalOpening";
 import type { Metadata } from "next";
-import { Hero } from "@chrishayuk/hause/components/forms/Hero";
 import { Statement } from "@chrishayuk/hause/components/forms/Statement";
 import { Observation } from "@chrishayuk/hause/components/forms/Observation";
 import { Answer } from "@chrishayuk/hause/components/forms/Answer";
@@ -52,7 +53,7 @@ export const metadata: Metadata = {
  */
 export default function Routing1Page() {
 	return (
-		<main>
+		<main className="hause-home">
 			<JsonLd data={citationLd(RECORD)} />
 			<JsonLd
 				data={breadcrumbLd([
@@ -61,11 +62,8 @@ export default function Routing1Page() {
 				])}
 			/>
 
-			<Hero
-				kicker="ROUTING-1 · A REGRESSION GATE, NOT A DISCOVERY"
-				title={`${kindRight} OF ${n}`}
-				dek="CHOOSING-1 found that questions asking which form to use were being answered with a problem chapter, because both spaces use the same words. This asks sixty questions across twelve topics — the same vocabulary, five different requests each — and measures whether the kind of answer is identified before anything is retrieved."
-			/>
+			<EvalOpening id="routing-1" />
+			<FullDetail label="The full record">
 
 			<Answer
 				id="what-is-routing-1"
@@ -148,6 +146,7 @@ export default function Routing1Page() {
 
 			<Provenance record={RECORD} history={[{ date: "2026-08-31", text: "Router restructured to decide the kind of answer before matching records; ROUTING-1 written and run once against it." }]} citeHref="#cite" />
 			<Citation record={RECORD} note="A gate, published like a result — including the part where routing stopped being the problem and coverage started." />
+			</FullDetail>
 		</main>
 	);
 }
