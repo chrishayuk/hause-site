@@ -27,7 +27,7 @@ export default function UsePage() {
 				dek="Install, import the tokens, render a form. The exhibition stays next door — this page is the plumbing, in evidence voice."
 			/>
 
-			<Snippet label="INSTALL — REACT 19 · NEXT 16" code={`npm install github:chrishayuk/hause`} />
+			<Snippet label="INSTALL — REACT 19 · NEXT 16" kind="shell" code={`npm install github:chrishayuk/hause`} />
 
 			<Snippet
 				label="TOKENS — ONCE, IN YOUR GLOBAL CSS"
