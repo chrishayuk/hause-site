@@ -12,7 +12,7 @@ export function Nav() {
 			controls={
 				<>
 					<SoundToggle />
-					<ModeToggle defaultMode="light" />
+					<ModeToggle defaultMode="dark" />
 				</>
 			}
 		/></div>

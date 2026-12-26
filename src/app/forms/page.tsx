@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { formCount, formsByMode, MODES, type FormMode } from "@chrishayuk/hause/manifest";
 import { formSlug } from "@/data/forms";
+import { PLAIN_MODE, spoken, USE_WHEN } from "@/data/plain";
+import { FormGlyph } from "@/components/FormGlyph";
 import { CollectionEncounter } from "@/components/CollectionEncounter";
 
 export const metadata: Metadata = {
@@ -17,20 +19,19 @@ const modes: Record<FormMode, { title: string; href: string; description: string
 export default function FormsPage() {
   return <main className="system-story catalogue-edition">
     <header className="catalogue-intro">
-      <p className="catalogue-caption">The collection · {formCount()} forms</p>
-      <h1>Forms for what you need to say.</h1>
-      <p>Start with the job of the interface: state a claim, examine an alternative, or show a change.</p>
-      <nav aria-label="Form collections">{MODES.map(mode => <a href={`#${mode}s`} key={mode}>{modes[mode].title} <span>{formsByMode(mode).length}</span></a>)}</nav>
+      <h1>{formCount()} forms. Pick one by its job.</h1>
+      <p>A form is a React component that does one thing. Read the line under each name. If it sounds like what you need, open it. Not sure? <Link href="/choosing" style={{ textDecoration: "underline" }}>Answer two questions</Link>.</p>
+      <nav aria-label="Form collections">{MODES.map(mode => <a href={`#${mode}s`} key={mode}>{PLAIN_MODE[mode].title} <span>{formsByMode(mode).length}</span></a>)}</nav>
     </header>
-    <details className="catalogue-demonstration"><summary>Try the three modes</summary><CollectionEncounter/></details>
+    <details className="catalogue-demonstration"><summary>Try one of each kind</summary><CollectionEncounter/></details>
     {MODES.map(mode => <section id={`${mode}s`} key={mode} className="catalogue-group" aria-labelledby={`${mode}-title`}>
-      <header><div><h2 id={`${mode}-title`}>{modes[mode].title}</h2><p>{modes[mode].description}</p></div><Link href={modes[mode].href}>Explore {modes[mode].title.toLowerCase()}</Link></header>
+      <header><div><h2 id={`${mode}-title`}>{PLAIN_MODE[mode].title}</h2><p>{PLAIN_MODE[mode].text}</p></div><Link href={modes[mode].href}>See them all working</Link></header>
       <div className="catalogue-forms">{formsByMode(mode).map(form => <article key={form.name}>
-        <h3><Link href={`/forms/${formSlug(form.name)}`}>{form.name}</Link></h3>
-        <p>{form.line}</p>
-        <p className="catalogue-caption">{form.exhibited ? "Example available" : "In the library · example pending"}<br/>{form.origin ? `${form.origin}${form.date ? ` · ${form.date}` : ""}` : "Origin unrecorded"}</p>
+        <FormGlyph name={form.name} className="catalogue-glyph"/>
+        <h3><Link href={`/forms/${formSlug(form.name)}`}>{spoken(form.name)}</Link></h3>
+        <p>{USE_WHEN[form.name]}</p>
       </article>)}</div>
     </section>)}
-    <section className="catalogue-closing"><p>The collection is derived from the library manifest. Availability and recorded origins are shown for each form.</p><Link href="/use">Build with HAUSE</Link></section>
+    <section className="catalogue-closing"><p>Found one? Setting up takes three steps.</p><Link href="/use">Set it up</Link></section>
   </main>;
 }
